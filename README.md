@@ -61,13 +61,7 @@ notebooks/              teslim edilecek notebook
 
 ## Görev dağılımı
 
-| Modül | Sorumlu |
-|---|---|
-| `data.py`, `sam_utils.py`, `prompts.py`, `train_sam_decoder.py`, `demo/app.py` | Sevban |
-| `metrics.py`, `unet.py`, `train_unet.py`, `evaluate.py`, `stats.py` | Ahmet |
-| `notebooks/BIL458_proje.ipynb`, rapor, sunum | Ortak |
-
-Ortak arayüz: `data.py` her örnek için görüntü, maske ve id döndürür; `evaluate.py` her yöntemden orijinal çözünürlükte ikili maske bekler.
+Kimin ne yapacağı, modüller arası ortak formatlar ve iş sırası [GOREV_DAGILIMI.md](GOREV_DAGILIMI.md) dosyasında.
 
 ## Kurallar
 
