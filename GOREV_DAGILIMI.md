@@ -37,6 +37,22 @@ Teslim notebook'u, başarısızlık analizi, rapor, sunum ve demo videosu.
 - **Yöntem adları:** `unet_n<sayı>_s<tohum>`, `sam_zs_box`, `sam_zs_box_j<sapma>`, `sam_zs_pt<nokta sayısı>`, `sam_ft_n<sayı>_s<tohum>`, `sam_auto_s<tohum>`.
 - **Görüntü bazlı sonuç CSV'si:** `results/per_image.csv`, sütunlar `method, dataset, seed, n_labels, id, Sm, Em, wFm, MAE, IoU, time_ms`.
 
+## Veri paylaşımı
+
+- Veri setlerini Sevban indirir, README'deki `data/` yapısına göre düzenler.
+- Düzenlenmiş veri tek bir private Kaggle dataset olarak yüklenir, Ahmet collaborator eklenir.
+- Kaggle kernel'leri ve yerel denemeler bu dataset'i kullanır; kimse veriyi ayrıca kendi düzeninde indirmez.
+- SAM embedding'leri de çıkarıldıktan sonra ayrı bir Kaggle dataset olarak paylaşılır.
+
+## Git akışı
+
+- `main` her zaman çalışan kodu tutar, doğrudan `main`'e push yapılmaz.
+- Herkes kendi branch'inde çalışır: `sevban/<iş>` ve `ahmet/<iş>`, örnek `sevban/data`, `ahmet/metrics`.
+- İş bitince GitHub'da `main`'e pull request açılır, diğer kişi göz atıp merge eder.
+- Çalışmaya başlamadan önce kendi branch'ine güncel `main` alınır: `git fetch origin && git rebase origin/main`.
+- Başkasının sorumlu olduğu dosyaya dokunmadan önce haber verilir. Ortak sözleşmedeki formatlar değişecekse önce konuşulur.
+- `sevban/data` (`data.py` + `splits/`) ilk merge edilecek iş. Ahmet U-Net eğitimini gerçek veriyle bu merge'den sonra çalıştırır.
+
 ## Sevban
 
 1. **`src/data.py`**
