@@ -1,0 +1,16 @@
+torch
+torchvision
+segment-anything
+segmentation-models-pytorch
+pysodmetrics
+opencv-python
+numpy
+pandas
+scipy
+matplotlib
+tqdm
+pyyaml
+datasets
+gradio
+kaggle
+nbstripout
