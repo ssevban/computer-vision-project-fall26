@@ -14,3 +14,4 @@ datasets
 gradio
 kaggle
 nbstripout
+pytest
