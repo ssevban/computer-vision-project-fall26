@@ -17,9 +17,15 @@ Metrikler: S-measure, E-measure, ağırlıklı F-measure, MAE, IoU, çıkarım s
 git clone https://github.com/ssevban/computer-vision-project-fall26.git
 cd computer-vision-project-fall26
 python3 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 nbstripout --install
+```
+
+Testler `tests/` altında, kökten çalıştırılır:
+
+```bash
+pytest
 ```
 
 `nbstripout --install` her bilgisayarda ayrıca çalıştırılmalı. Repoya değil yerel `.git/config` dosyasına yazılıyor; çalıştırılmazsa notebook çıktıları commit'e girer.
