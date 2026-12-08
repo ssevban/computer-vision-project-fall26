@@ -10,6 +10,7 @@
     results/curves/unet_n<n>_s<tohum>.csv      epoch başına eğitim ve doğrulama kaybı
     preds/unet_n<n>_s<tohum>/<veri>/<id>.png   orijinal çözünürlükte 0-255 olasılık haritası
     preds/unet_n<n>_s<tohum>/<veri>/_times.csv id, time_ms
+    preds_val/unet_n<n>_s<tohum>/<veri>/...    doğrulama kümesi tahminleri (otomatik kutu eşiği için)
 
 Veri `src.data` üzerinden okunur ve şu fonksiyonlar beklenir:
     read_split(name) -> list[str]
@@ -35,7 +36,7 @@ from torch.utils.data import DataLoader, Dataset
 from src.unet import DiceBCELoss, build_unet
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_TEST_SPLITS = ("cod10k_test", "camo_test", "nc4k_test", "duts_test")
+DEFAULT_TEST_SPLITS = ("val", "cod10k_test", "camo_test", "nc4k_test", "duts_test")
 
 
 @dataclass
@@ -209,6 +210,8 @@ def predict(cfg, data_api, device, model, warmup=3):
         except FileNotFoundError:
             print(f"[{cfg.method}] {split} bulunamadı, atlanıyor")
             continue
+        # evaluate.py preds/ altındaki her PNG'yi test sonucu sayar; val tahminleri oraya düşmemeli.
+        root = "preds_val" if split == cfg.val_split else "preds"
         times = {}
         for i, (ds, sid) in enumerate(items):
             sample = data_api.load_sample(ds, sid)
@@ -222,15 +225,17 @@ def predict(cfg, data_api, device, model, warmup=3):
             prob = torch.sigmoid(F.interpolate(logits, size=(h, w), mode="bilinear", align_corners=False))
             _sync(device)
             elapsed = (time.perf_counter() - t0) * 1000
+            ds_times = times.setdefault(ds, {})
             if i >= warmup:
-                times[sid] = elapsed
+                ds_times[sid] = elapsed
 
-            out = cfg.out_root / "preds" / cfg.method / ds / f"{sid}.png"
+            out = cfg.out_root / root / cfg.method / ds / f"{sid}.png"
             out.parent.mkdir(parents=True, exist_ok=True)
             png = (prob[0, 0].cpu().numpy() * 255).round().astype(np.uint8)
             cv2.imwrite(str(out), png)
-        write_times(cfg.out_root / "preds" / cfg.method / ds / "_times.csv", times)
-        print(f"[{cfg.method}] {split}: {len(items)} tahmin yazıldı")
+        for ds, ds_times in times.items():
+            write_times(cfg.out_root / root / cfg.method / ds / "_times.csv", ds_times)
+        print(f"[{cfg.method}] {split}: {len(items)} tahmin yazıldı ({root}/)")
 
 
 def write_times(path, times):

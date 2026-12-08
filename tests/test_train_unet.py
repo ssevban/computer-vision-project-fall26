@@ -90,3 +90,28 @@ def test_train_and_predict_smoke(tmp_path, no_pretrained):
     assert all(float(r["time_ms"]) > 0 for r in times)
 
     assert not (tmp_path / "preds" / "unet_nall_s42" / "nc4k").exists()
+
+
+def test_val_predictions_go_to_preds_val(tmp_path, no_pretrained):
+    data = FakeData()
+    data.splits["val"] = ["cod10k/va0", "cod10k/va1", "cod10k/va2", "camo/va0", "camo/va1"]
+    data.splits["empty_test"] = []
+    cfg = train_unet.Config(
+        n="all", seed=42, epochs=1, batch_size=4, num_workers=0,
+        test_splits=("val", "cod10k_test", "empty_test"), out_root=tmp_path,
+    )
+    train_unet.run(cfg, data_api=data)
+
+    val_root = tmp_path / "preds_val" / "unet_nall_s42"
+    for line in data.splits["val"]:
+        ds, sid = line.split("/")
+        assert (val_root / ds / f"{sid}.png").exists()
+        assert not (tmp_path / "preds" / "unet_nall_s42" / ds / f"{sid}.png").exists()
+
+    with open(val_root / "camo" / "_times.csv") as f:
+        assert [r["id"] for r in csv.DictReader(f)] == ["va0", "va1"]
+    with open(val_root / "cod10k" / "_times.csv") as f:
+        assert list(csv.DictReader(f)) == []
+
+    test_files = {p.name for p in (tmp_path / "preds" / "unet_nall_s42" / "cod10k").iterdir()}
+    assert test_files == {f"te{i}.png" for i in range(5)} | {"_times.csv"}
