@@ -3,6 +3,7 @@ embeddings/
 checkpoints/
 runs/
 preds/
+preds_val/
 *.pth
 *.pt
 *.ckpt

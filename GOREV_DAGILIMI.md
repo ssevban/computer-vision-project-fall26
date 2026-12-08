@@ -14,7 +14,8 @@ Teslim notebook'u, başarısızlık analizi, rapor, sunum ve demo videosu.
 ## Deney kararları
 
 - **SAM:** orijinal SAM, ViT-B checkpoint. Görüntü kodlayıcısı ve istem kodlayıcısı dondurulur, yalnızca maske kod çözücüsü eğitilir.
-- **Eğitim verisi:** COD10K train'in kamufle görüntüleri + CAMO train. Doğrulama kümesi bu birleşik train'den sabit tohumla %10. Veri indikten sonra sayılar doğrulanıp buraya yazılacak.
+- **Eğitim verisi:** COD10K train'in kamufle görüntüleri (3040) + CAMO train (1000). Doğrulama kümesi bu birleşik train'den sabit tohumla %10. COD10K train ve test'te birebir aynı iki görüntü var (`COD10K-CAM-1-Aquatic-3-Crab-32`, `COD10K-CAM-2-Terrestrial-23-Cat-1506`); test standart 2026 görüntü olarak kalır, bu ikisi train'den çıkarılır (3038 + 1000 = 4038). Raporda belirtilecek.
+- **Test sayıları:** COD10K test 2026, CAMO test 250, NC4K 4121, DUTS-TE 5019 (kontrol için alt küme seçilecek).
 - **Test kümeleri:** COD10K test (kamufle görüntüler) ve CAMO test; NC4K dış test; DUTS alt kümesi kontrol deneyi.
 - **Veri artırma:** yok. SAM embedding'leri önceden çıkarıldığı için SAM tarafında artırma yapılamıyor; adil karşılaştırma için U-Net de artırmasız eğitilir. Raporda kısıt olarak belirtilecek.
 - **U-Net:** ResNet-34 kodlayıcı (ImageNet), 352x352 girdi, Adam.
@@ -30,11 +31,15 @@ Teslim notebook'u, başarısızlık analizi, rapor, sunum ve demo videosu.
 İkimizin paralel çalışabilmesi için aşağıdaki formatlar sabittir. Değişecekse önce konuşulur.
 
 - **Tohumlar:** 42, 0, 1.
-- **Split dosyaları:** `splits/<veri>_<küme>.txt`, her satırda bir görüntü id'si. Örnek: `splits/cod10k_train.txt`, `splits/cod10k_val.txt`, `splits/cod10k_test.txt`, `splits/nc4k_test.txt`.
-- **Az etiket alt kümeleri:** `splits/train_n<sayı>_s<tohum>.txt`. Sayılar: 50, 100, 250, 500 ve tümü. Aynı tohumda U-Net ve SAM aynı dosyayı kullanır.
-- **Veri örneği:** `data.py` her örnek için `{"image": HxWx3 uint8 RGB, "mask": HxW uint8 {0,1}, "id": str}` döndürür.
-- **Tahminler:** her yöntem tahminini orijinal çözünürlükte, 0-255 gri tonlu PNG olasılık haritası olarak `preds/<yöntem>/<veri>/<id>.png` yoluna yazar. `preds/` repoya girmez.
-- **Yöntem adları:** `unet_n<sayı>_s<tohum>`, `sam_zs_box`, `sam_zs_box_j<sapma>`, `sam_zs_pt<nokta sayısı>`, `sam_ft_n<sayı>_s<tohum>`, `sam_auto_s<tohum>`.
+- **Veri adları:** `cod10k`, `camo`, `nc4k`, `duts`.
+- **Eğitim ve doğrulama split'leri:** `splits/train.txt`, `splits/val.txt`. COD10K ve CAMO karışık olduğu için her satır `<veri>/<id>` biçimindedir, örnek `cod10k/COD10K-CAM-1-Aquatic-3-Crab-32`.
+- **Az etiket alt kümeleri:** `splits/train_n<sayı>_s<tohum>.txt`, satırlar yine `<veri>/<id>`. Sayılar: 50, 100, 250, 500 ve tümü. Aynı tohumda U-Net ve SAM aynı dosyayı kullanır.
+- **Test split'leri:** `splits/<veri>_test.txt`, her satırda yalnızca id. Örnek: `splits/cod10k_test.txt`, `splits/camo_test.txt`, `splits/nc4k_test.txt`, `splits/duts_test.txt`.
+- **`data.py` arayüzü:** `read_split(name)`, `load_sample(dataset, id)`, `unet_transform(sample)`. `unet_transform` 352x352'ye boyutlar, ImageNet normalizasyonu yapar.
+- **Veri örneği:** `load_sample` her örnek için `{"image": HxWx3 uint8 RGB, "mask": HxW uint8 {0,1}, "id": str}` döndürür.
+- **Tahminler:** her yöntem tahminini orijinal çözünürlükte, 0-255 gri tonlu PNG olasılık haritası olarak `preds/<yöntem>/<veri>/<id>.png` yoluna yazar. Doğrulama kümesi tahminleri `preds_val/<yöntem>/<veri>/<id>.png` altına yazılır; `evaluate.py` yalnızca `preds/` okuduğu için val sonuçları test sonuçlarına karışmaz. `preds/` ve `preds_val/` repoya girmez.
+- **Süre kaydı:** her yöntem tahmin klasörüne `_times.csv` (`id,time_ms`) yazar. Isınma için ilk birkaç görüntü ölçülmez.
+- **Yöntem adları:** `unet_n<sayı>_s<tohum>`, `sam_zs_box`, `sam_zs_box_j<sapma>_s<tohum>`, `sam_zs_pt<nokta sayısı>_s<tohum>`, `sam_ft_n<sayı>_s<tohum>`, `sam_auto_s<tohum>`. Sapmasız kutu deterministik olduğu için tohumsuzdur.
 - **Görüntü bazlı sonuç CSV'si:** `results/per_image.csv`, sütunlar `method, dataset, seed, n_labels, id, Sm, Em, wFm, MAE, IoU, time_ms`.
 
 ## Veri paylaşımı
@@ -83,7 +88,7 @@ Teslim notebook'u, başarısızlık analizi, rapor, sunum ve demo videosu.
 
 1. **`src/metrics.py`**
    - `pysodmetrics` üzerinden S-measure, E-measure, ağırlıklı F-measure ve MAE, ayrıca IoU.
-   - Birim testleri: GT'nin kendisi verildiğinde S ve E 1, MAE 0 çıkmalı; boş tahmin ve boş maske durumları; boyut uyuşmazlığında hata.
+   - Birim testleri: GT'nin kendisi verildiğinde S 1, MAE 0, mean E ≥ 0.99 çıkmalı (256 eşiğin ortalaması olduğu için tam 1 olmaz); boş tahmin ve boş maske durumları; boyut uyuşmazlığında hata.
 2. **`src/unet.py`:** `segmentation-models-pytorch` U-Net, ImageNet ön eğitimli ResNet-34 kodlayıcı.
 3. **`src/train_unet.py`**
    - 352x352 girdi, Dice + BCE, Adam, en iyi doğrulama kaybıyla model seçimi.

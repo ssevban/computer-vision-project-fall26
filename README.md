@@ -16,7 +16,7 @@ Metrikler: S-measure, E-measure, ağırlıklı F-measure, MAE, IoU, çıkarım s
 ```bash
 git clone https://github.com/ssevban/computer-vision-project-fall26.git
 cd computer-vision-project-fall26
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 nbstripout --install
@@ -28,19 +28,25 @@ Testler `tests/` altında, kökten çalıştırılır:
 pytest
 ```
 
+Python 3.12 kullanılmalı; 3.15'te scikit-image (pysodmetrics bağımlılığı) için hazır paket bulunmadığından kurulum başarısız oluyor.
+
 `nbstripout --install` her bilgisayarda ayrıca çalıştırılmalı. Repoya değil yerel `.git/config` dosyasına yazılıyor; çalıştırılmazsa notebook çıktıları commit'e girer.
 
 ## Veri
 
-Veri setleri repoya girmez, `data/` altına indirilir:
+Veri setleri repoya girmez. Her küme `data/<veri>/<küme>/` altında, görüntüler `Imgs/` (jpg), maskeler `GT/` (png) klasöründe, aynı dosya adıyla durur:
 
 ```text
 data/
-  COD10K/   Fan vd., CVPR 2020 (SINet reposu, mmcheng.net/cod veya HF: nobg/COD10K)
-  CAMO/     SINet-V2 reposundaki test paketleri veya HF: cod-tdq/cod
-  NC4K/     HF: nobg/NC4K, yalnızca dış test
-  DUTS/     kontrol deneyi için alt küme
+  cod10k/train/{Imgs,GT}   3040 kamufle görüntü, HF: nobg/COD10K (train)
+  cod10k/test/{Imgs,GT}    2026, HF: cod-tdq/cod (Dataset/TestDataset/COD10K)
+  camo/train/{Imgs,GT}     1000, HF: cod-tdq/cod (TrainValDataset içindeki camourflage_*)
+  camo/test/{Imgs,GT}      250, HF: cod-tdq/cod (Dataset/TestDataset/CAMO)
+  nc4k/test/{Imgs,GT}      4121, HF: nobg/NC4K, yalnızca dış test
+  duts/test/{Imgs,GT}      5019 (DUTS-TE), HF: nobg/DUTS, kontrol deneyi için alt küme seçilir
 ```
+
+COD10K Fan vd. (CVPR 2020), CAMO Le vd. (2019), NC4K Lv vd. (CVPR 2021), DUTS Wang vd. (CVPR 2017).
 
 Lisanslar akademik ve ticari olmayan kullanım içindir. Eğitim, doğrulama ve test ayrımları `splits/` altındaki dosyalarda sabittir; bütün kod bu dosyaları okur, ayrımı kendi içinde yeniden yapmaz.
 
