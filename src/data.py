@@ -63,6 +63,14 @@ def load_sample(dataset, sid):
     return {"image": image, "mask": (mask >= 128).astype(np.uint8), "id": sid}
 
 
+def load_mask(dataset, sid):
+    _, gt_path = _paths(dataset, sid)
+    mask = cv2.imread(str(gt_path), cv2.IMREAD_GRAYSCALE)
+    if mask is None:
+        raise IOError(f"okunamadı: {gt_path}")
+    return (mask >= 128).astype(np.uint8)
+
+
 def unet_transform(sample, size=UNET_SIZE):
     image = cv2.resize(sample["image"], (size, size), interpolation=cv2.INTER_LINEAR)
     mask = cv2.resize(sample["mask"], (size, size), interpolation=cv2.INTER_NEAREST)
