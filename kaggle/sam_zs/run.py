@@ -34,7 +34,7 @@ def main():
     if not CODE.exists():
         sh(["git", "clone", "--depth", "1", "--branch", BRANCH, REPO, str(CODE)])
     sh(["git", "-C", str(CODE), "log", "--oneline", "-1"])
-    sh([sys.executable, "-m", "pip", "install", "-q", "segment-anything"])
+    sh([sys.executable, "-m", "pip", "install", "-q", "segment-anything", "segmentation-models-pytorch"])
     if not CKPT.exists():
         sh(["wget", "-q", "-O", str(CKPT), CKPT_URL])
     sh(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv"])
