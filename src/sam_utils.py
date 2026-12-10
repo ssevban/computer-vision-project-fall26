@@ -68,8 +68,8 @@ def encode_prompts(sam, orig_size, box=None, points=None):
     return sam.prompt_encoder(points=pts, boxes=boxes, masks=None)
 
 
-def decode_low_res(sam, emb, sparse, dense, multimask=False):
-    low, iou = sam.mask_decoder(
+def decode_low_res(sam, emb, sparse, dense, multimask=False, decoder=None):
+    low, iou = (decoder or sam.mask_decoder)(
         image_embeddings=emb,
         image_pe=sam.prompt_encoder.get_dense_pe(),
         sparse_prompt_embeddings=sparse,
@@ -84,9 +84,9 @@ def decode_low_res(sam, emb, sparse, dense, multimask=False):
 
 
 @torch.no_grad()
-def predict(sam, emb, orig_size, box=None, points=None, multimask=False):
+def predict(sam, emb, orig_size, box=None, points=None, multimask=False, decoder=None):
     sparse, dense = encode_prompts(sam, orig_size, box, points)
-    low = decode_low_res(sam, emb, sparse, dense, multimask)
+    low = decode_low_res(sam, emb, sparse, dense, multimask, decoder)
     logits = sam.postprocess_masks(low, input_size(orig_size), orig_size)
     return logits[0, 0]
 

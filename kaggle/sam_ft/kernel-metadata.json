@@ -1,0 +1,14 @@
+{
+  "id": "ssevban/cod-sam-ft-s42",
+  "title": "cod-sam-ft-s42",
+  "code_file": "run.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": ["ahmetyg/cod-sam-data", "ssevban/cod-sam-unet-ckpt"],
+  "competition_sources": [],
+  "kernel_sources": ["ssevban/cod-sam-embed", "ssevban/cod-sam-train-s42"]
+}
