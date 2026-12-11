@@ -4,7 +4,9 @@
     python -m src.figures            # figures/ altına bütün grafikler
 
 Girdi:  results/curves/<yöntem>_n<n>_s<seed>.csv  (epoch, train_loss, val_loss)
+        results/per_image.csv                      (varsa, src.evaluate çıktısı)
 Çıktı:  figures/curves_unet.png, figures/curves_sam_ft.png
+        figures/label_efficiency_{Sm,IoU}.png, figures/prompt_quality_{Sm,IoU}.png
 """
 
 import argparse
@@ -70,11 +72,105 @@ def plot_curves(model, curves_dir=None, out=None):
     return out
 
 
+DATASET_TITLES = {"cod10k": "COD10K", "camo": "CAMO", "nc4k": "NC4K", "duts": "DUTS (belirgin nesne)"}
+METRIC_TITLES = {"Sm": "S-measure", "Em": "E-measure", "wFm": "ağırlıklı F-measure", "MAE": "MAE", "IoU": "IoU"}
+
+
+def _seed_stats(df, base, dataset, metric):
+    """Görüntü ortalaması her seed'de ayrı alınır; dönen değer seed'ler üzerinden (ortalama, std)."""
+    part = df[(df["base"] == base) & (df["dataset"] == dataset)]
+    if part.empty:
+        return float("nan"), float("nan")
+    per_seed = part.groupby("seed")[metric].mean()
+    return float(per_seed.mean()), float(per_seed.std()) if len(per_seed) > 1 else 0.0
+
+
+def _datasets(df):
+    return [d for d in DATASET_TITLES if d in set(df["dataset"])]
+
+
+def _save(fig, name, out_dir):
+    out = Path(out_dir or ROOT / "figures") / name
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, dpi=200, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    return out
+
+
+def plot_label_efficiency(df, metric="Sm", out_dir=None):
+    """Etiketli görüntü sayısına karşı başarım: U-Net ve SAM ince ayar, aynı istemle sıfır-atış SAM yatay çizgi."""
+    datasets = _datasets(df)
+    fig, axes = plt.subplots(1, len(datasets), figsize=(3.6 * len(datasets), 3.4), sharey=False)
+    series = {"unet": ("U-Net", SEED_COLORS[42]), "sam_ft": ("SAM ince ayar (%10 sapmalı kutu)", SEED_COLORS[0])}
+    x = range(len(NS))
+    for ax, ds in zip(axes, datasets):
+        for key, (label, color) in series.items():
+            st = [_seed_stats(df, f"{key}_n{n}", ds, metric) for n in NS]
+            mean = [m for m, _ in st]
+            std = [s for _, s in st]
+            ax.plot(x, mean, color=color, linewidth=2, marker="o", markersize=6,
+                    markeredgecolor="white", markeredgewidth=1.5, label=label)
+            ax.fill_between(x, [m - s for m, s in zip(mean, std)], [m + s for m, s in zip(mean, std)],
+                            color=color, alpha=0.15, linewidth=0)
+        zs, _ = _seed_stats(df, "sam_zs_box_j10", ds, metric)
+        ax.axhline(zs, color=TEXT2, linewidth=1.5, linestyle="--", label="SAM sıfır-atış (aynı istem)")
+        ax.set_xticks(list(x), list(NS))
+        ax.set_title(DATASET_TITLES[ds], color=TEXT, fontsize=10)
+        ax.set_xlabel("etiketli eğitim görüntüsü (n)", color=TEXT2, fontsize=9)
+        _style(ax)
+    axes[0].set_ylabel(METRIC_TITLES.get(metric, metric), color=TEXT2, fontsize=9)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, fontsize=8.5,
+               bbox_to_anchor=(0.5, 1.06), labelcolor=TEXT)
+    fig.suptitle(f"Etiket sayısına karşı {METRIC_TITLES.get(metric, metric)} (3 seed ortalama ± std)",
+                 color=TEXT, fontsize=11, y=1.14)
+    fig.tight_layout()
+    return _save(fig, f"label_efficiency_{metric}.png", out_dir)
+
+
+def plot_prompt_quality(df, metric="Sm", out_dir=None):
+    """Sıfır-atış SAM: kutu sapmasına ve nokta sayısına karşı başarım, veri seti başına bir çizgi."""
+    datasets = _datasets(df)
+    colors = dict(zip(DATASET_TITLES, ("#257de0", "#f47230", "#00b894", "#f2a600")))
+    fig, (ax_b, ax_p) = plt.subplots(1, 2, figsize=(10, 3.6), sharey=True)
+    box = [("sam_zs_box", "0"), ("sam_zs_box_j5", "5"), ("sam_zs_box_j10", "10"), ("sam_zs_box_j20", "20")]
+    pts = [("sam_zs_pt1", "1"), ("sam_zs_pt3", "3"), ("sam_zs_pt5", "5")]
+    for ax, variants, xlabel in ((ax_b, box, "kutu sapması (% kutu boyu, köşe başına)"),
+                                 (ax_p, pts, "pozitif nokta sayısı")):
+        x = range(len(variants))
+        for ds in datasets:
+            st = [_seed_stats(df, b, ds, metric) for b, _ in variants]
+            mean = [m for m, _ in st]
+            ax.errorbar(x, mean, yerr=[s for _, s in st], color=colors[ds], linewidth=2, marker="o",
+                        markersize=6, markeredgecolor="white", markeredgewidth=1.5, capsize=3,
+                        label=DATASET_TITLES[ds])
+        ax.set_xticks(list(x), [lab for _, lab in variants])
+        ax.set_xlabel(xlabel, color=TEXT2, fontsize=9)
+        _style(ax)
+    ax_b.set_title("kutu istemi (0 = GT kutusu)", color=TEXT, fontsize=10)
+    ax_p.set_title("nokta istemi", color=TEXT, fontsize=10)
+    ax_b.set_ylabel(METRIC_TITLES.get(metric, metric), color=TEXT2, fontsize=9)
+    handles, labels = ax_b.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=len(labels), frameon=False, fontsize=8.5,
+               bbox_to_anchor=(0.5, 1.06), labelcolor=TEXT)
+    fig.suptitle(f"Sıfır-atış SAM: istem kalitesine karşı {METRIC_TITLES.get(metric, metric)} (3 seed ortalama ± std)",
+                 color=TEXT, fontsize=11, y=1.14)
+    fig.tight_layout()
+    return _save(fig, f"prompt_quality_{metric}.png", out_dir)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.parse_args(argv)
+    p.add_argument("--csv", default=str(ROOT / "results" / "per_image.csv"))
+    a = p.parse_args(argv)
     for model in MODELS:
         print(plot_curves(model))
+    if Path(a.csv).exists():
+        from src.stats import load
+        df = load(a.csv)
+        for metric in ("Sm", "IoU"):
+            print(plot_label_efficiency(df, metric))
+            print(plot_prompt_quality(df, metric))
 
 
 if __name__ == "__main__":
