@@ -27,7 +27,7 @@ from src.metrics import METRIC_NAMES
 
 ROOT = Path(__file__).resolve().parents[1]
 LOWER_IS_BETTER = {"MAE", "time_ms"}
-SUPERCLASS_TR = {"Aquatic": "suda", "Terrestrial": "karada", "Flying": "havada", "Amphibian": "amfibi"}
+SUPERCLASS_TR = {"Aquatic": "suda", "Terrestrial": "karada", "Flying": "havada", "Amphibian": "amfibi", "Other": "diğer"}
 _SUPER_RE = re.compile(r"COD10K-CAM-\d+-([A-Za-z]+)-")
 
 

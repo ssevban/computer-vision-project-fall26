@@ -12,9 +12,6 @@ Girdi:  results/curves/<yöntem>_n<n>_s<seed>.csv  (epoch, train_loss, val_loss)
 import argparse
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
@@ -120,11 +117,11 @@ def plot_label_efficiency(df, metric="Sm", out_dir=None):
         _style(ax)
     axes[0].set_ylabel(METRIC_TITLES.get(metric, metric), color=TEXT2, fontsize=9)
     handles, labels = axes[0].get_legend_handles_labels()
+    fig.tight_layout()
     fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False, fontsize=8.5,
-               bbox_to_anchor=(0.5, 1.06), labelcolor=TEXT)
+               bbox_to_anchor=(0.5, 1.07), labelcolor=TEXT)
     fig.suptitle(f"Etiket sayısına karşı {METRIC_TITLES.get(metric, metric)} (3 seed ortalama ± std)",
                  color=TEXT, fontsize=11, y=1.14)
-    fig.tight_layout()
     return _save(fig, f"label_efficiency_{metric}.png", out_dir)
 
 
@@ -151,11 +148,11 @@ def plot_prompt_quality(df, metric="Sm", out_dir=None):
     ax_p.set_title("nokta istemi", color=TEXT, fontsize=10)
     ax_b.set_ylabel(METRIC_TITLES.get(metric, metric), color=TEXT2, fontsize=9)
     handles, labels = ax_b.get_legend_handles_labels()
+    fig.tight_layout()
     fig.legend(handles, labels, loc="upper center", ncol=len(labels), frameon=False, fontsize=8.5,
-               bbox_to_anchor=(0.5, 1.06), labelcolor=TEXT)
+               bbox_to_anchor=(0.5, 1.07), labelcolor=TEXT)
     fig.suptitle(f"Sıfır-atış SAM: istem kalitesine karşı {METRIC_TITLES.get(metric, metric)} (3 seed ortalama ± std)",
                  color=TEXT, fontsize=11, y=1.14)
-    fig.tight_layout()
     return _save(fig, f"prompt_quality_{metric}.png", out_dir)
 
 
@@ -163,6 +160,8 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--csv", default=str(ROOT / "results" / "per_image.csv"))
     a = p.parse_args(argv)
+    # Agg sadece CLI'da: import sırasında zorlanırsa notebook'ta inline grafikler kayboluyor.
+    plt.switch_backend("Agg")
     for model in MODELS:
         print(plot_curves(model))
     if Path(a.csv).exists():
