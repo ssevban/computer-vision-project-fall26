@@ -1,0 +1,57 @@
+[{"stream_name":"stdout","time":0.874697854,"data":"+ git clone --depth 1 --branch sevban/sam https://github.com/ssevban/computer-vision-project-fall26.git /tmp/cod/code\n"}
+,{"stream_name":"stderr","time":0.960507989,"data":"Cloning into '/tmp/cod/code'...\n"}
+,{"stream_name":"stdout","time":1.52899476,"data":"+ git -C /tmp/cod/code log --oneline -1\n"}
+,{"stream_name":"stdout","time":1.5339657949999999,"data":"9e3cde9 predict_sam: SAM sıfır-atış test tahmini (görüntü başına tek kodlama, 19 istem varyantı: GT kutu, %5/10/20 sapmalı kutu ve 1/3/5 nokta x 3 seed, time_ms kodlama+kod çözme), kaggle/sam_zs kernel'i (yöntem başına tar); testler\n"}
+,{"stream_name":"stdout","time":1.5347138,"data":"+ /usr/bin/python3 -m pip install -q segment-anything segmentation-models-pytorch\n"}
+,{"stream_name":"stdout","time":6.111347746,"data":"+ wget -q -O /tmp/cod/sam_vit_b_01ec64.pth https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth\n"}
+,{"stream_name":"stdout","time":6.874827369,"data":"+ nvidia-smi --query-gpu=name,memory.total --format=csv\n"}
+,{"stream_name":"stdout","time":6.904718107,"data":"name, memory.total [MiB]\n"}
+,{"stream_name":"stdout","time":6.90474706,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":6.904808255,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":9.243242175,"data":"COD_DATA_ROOT = /kaggle/input/datasets/ahmetyg/cod-sam-data\n"}
+,{"stream_name":"stdout","time":9.24327933,"data":"+ /usr/bin/python3 -m src.predict_sam --out-root /tmp/cod/pred\n"}
+,{"stream_name":"stdout","time":26.241172232,"data":"cihaz=cuda:0\n"}
+,{"stream_name":"stdout","time":494.662502291,"data":"cod10k_test: 500/2026 (468 sn)\n"}
+,{"stream_name":"stdout","time":959.895985248,"data":"cod10k_test: 1000/2026 (934 sn)\n"}
+,{"stream_name":"stdout","time":1411.521146015,"data":"cod10k_test: 1500/2026 (1385 sn)\n"}
+,{"stream_name":"stdout","time":1869.948206532,"data":"cod10k_test: 2000/2026 (1844 sn)\n"}
+,{"stream_name":"stdout","time":1897.107313106,"data":"cod10k_test: 2026 görüntü x 19 yöntem (1871 sn)\n"}
+,{"stream_name":"stdout","time":2130.98880978,"data":"camo_test: 250 görüntü x 19 yöntem (234 sn)\n"}
+,{"stream_name":"stdout","time":2557.666884442,"data":"nc4k_test: 500/4121 (427 sn)\n"}
+,{"stream_name":"stdout","time":2987.035066143,"data":"nc4k_test: 1000/4121 (856 sn)\n"}
+,{"stream_name":"stdout","time":3414.042278094,"data":"nc4k_test: 1500/4121 (1283 sn)\n"}
+,{"stream_name":"stdout","time":3838.260321514,"data":"nc4k_test: 2000/4121 (1707 sn)\n"}
+,{"stream_name":"stdout","time":4260.543244795,"data":"nc4k_test: 2500/4121 (2130 sn)\n"}
+,{"stream_name":"stdout","time":4674.611257108,"data":"nc4k_test: 3000/4121 (2544 sn)\n"}
+,{"stream_name":"stdout","time":5091.396751807,"data":"nc4k_test: 3500/4121 (2960 sn)\n"}
+,{"stream_name":"stdout","time":5510.091356394,"data":"nc4k_test: 4000/4121 (3379 sn)\n"}
+,{"stream_name":"stdout","time":5613.227933911,"data":"nc4k_test: 4121 görüntü x 19 yöntem (3482 sn)\n"}
+,{"stream_name":"stdout","time":5990.053846072,"data":"duts_test: 500/1000 (377 sn)\n"}
+,{"stream_name":"stdout","time":6361.908996042,"data":"duts_test: 1000/1000 (749 sn)\n"}
+,{"stream_name":"stdout","time":6361.943433037,"data":"duts_test: 1000 görüntü x 19 yöntem (749 sn)\n"}
+,{"stream_name":"stdout","time":6368.305759277,"data":"arşivlendi: sam_zs_box\n"}
+,{"stream_name":"stdout","time":6370.27629793,"data":"arşivlendi: sam_zs_box_j10_s0\n"}
+,{"stream_name":"stdout","time":6372.720699194,"data":"arşivlendi: sam_zs_box_j10_s1\n"}
+,{"stream_name":"stdout","time":6374.68996989,"data":"arşivlendi: sam_zs_box_j10_s42\n"}
+,{"stream_name":"stdout","time":6377.303749637,"data":"arşivlendi: sam_zs_box_j20_s0\n"}
+,{"stream_name":"stdout","time":6379.526493858,"data":"arşivlendi: sam_zs_box_j20_s1\n"}
+,{"stream_name":"stdout","time":6382.649112508,"data":"arşivlendi: sam_zs_box_j20_s42\n"}
+,{"stream_name":"stdout","time":6386.267285732,"data":"arşivlendi: sam_zs_box_j5_s0\n"}
+,{"stream_name":"stdout","time":6389.755357804,"data":"arşivlendi: sam_zs_box_j5_s1\n"}
+,{"stream_name":"stdout","time":6393.259355096,"data":"arşivlendi: sam_zs_box_j5_s42\n"}
+,{"stream_name":"stdout","time":6397.717979646,"data":"arşivlendi: sam_zs_pt1_s0\n"}
+,{"stream_name":"stdout","time":6403.406707776,"data":"arşivlendi: sam_zs_pt1_s1\n"}
+,{"stream_name":"stdout","time":6405.751179491,"data":"arşivlendi: sam_zs_pt1_s42\n"}
+,{"stream_name":"stdout","time":6409.256407794,"data":"arşivlendi: sam_zs_pt3_s0\n"}
+,{"stream_name":"stdout","time":6413.028248142,"data":"arşivlendi: sam_zs_pt3_s1\n"}
+,{"stream_name":"stdout","time":6417.163900765,"data":"arşivlendi: sam_zs_pt3_s42\n"}
+,{"stream_name":"stdout","time":6423.788144208,"data":"arşivlendi: sam_zs_pt5_s0\n"}
+,{"stream_name":"stdout","time":6428.212827774,"data":"arşivlendi: sam_zs_pt5_s1\n"}
+,{"stream_name":"stdout","time":6436.980402957,"data":"arşivlendi: sam_zs_pt5_s42\n"}
+,{"stream_name":"stderr","time":6439.105263441,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":6439.105293201,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":6439.320834516,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":6439.320860157,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":6441.889026806,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":6444.190906718,"data":"[NbConvertApp] Writing 283379 bytes to __results__.html\n"}
+]

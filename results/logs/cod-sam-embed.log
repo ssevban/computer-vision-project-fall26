@@ -1,0 +1,28 @@
+[{"stream_name":"stdout","time":1.657191311,"data":"+ git clone --depth 1 --branch sevban/sam https://github.com/ssevban/computer-vision-project-fall26.git /tmp/cod/code\n"}
+,{"stream_name":"stderr","time":1.700659618,"data":"Cloning into '/tmp/cod/code'...\n"}
+,{"stream_name":"stdout","time":2.509847417,"data":"+ git -C /tmp/cod/code log --oneline -1\n"}
+,{"stream_name":"stdout","time":2.5162690530000003,"data":"7921127 train_sam_decoder: donuk kodlayıcılarla SAM mask decoder ince ayarı (önceden çıkarılmış embedding'ler, %10 sapmalı GT kutu istemi, val'de sabit istem, 256x256 Dice+BCE, epoch 0 sıfır-atış val kaybı), data.load_mask, kaggle/sam_train seed kernel'i; testler\n"}
+,{"stream_name":"stdout","time":2.517063083,"data":"+ /usr/bin/python3 -m pip install -q segment-anything\n"}
+,{"stream_name":"stdout","time":6.618145182,"data":"+ wget -q -O /tmp/cod/sam_vit_b_01ec64.pth https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth\n"}
+,{"stream_name":"stdout","time":7.682891705,"data":"+ nvidia-smi --query-gpu=name,memory.total --format=csv\n"}
+,{"stream_name":"stdout","time":7.712268645,"data":"name, memory.total [MiB]\n"}
+,{"stream_name":"stdout","time":7.712311251,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":7.712360936,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":10.141500464,"data":"COD_DATA_ROOT = /kaggle/input/datasets/ahmetyg/cod-sam-data\n"}
+,{"stream_name":"stdout","time":282.677480438,"data":"camo: 500/1000 (256 sn)\n"}
+,{"stream_name":"stdout","time":540.27513387,"data":"camo: 1000/1000 (514 sn)\n"}
+,{"stream_name":"stdout","time":540.500127805,"data":"camo: 1000 embedding yazıldı (514 sn)\n"}
+,{"stream_name":"stdout","time":796.025558446,"data":"cod10k: 500/3038 (256 sn)\n"}
+,{"stream_name":"stdout","time":1051.842132682,"data":"cod10k: 1000/3038 (511 sn)\n"}
+,{"stream_name":"stdout","time":1306.739668671,"data":"cod10k: 1500/3038 (766 sn)\n"}
+,{"stream_name":"stdout","time":1561.106396232,"data":"cod10k: 2000/3038 (1021 sn)\n"}
+,{"stream_name":"stdout","time":1817.327559162,"data":"cod10k: 2500/3038 (1277 sn)\n"}
+,{"stream_name":"stdout","time":2073.157357395,"data":"cod10k: 3000/3038 (1533 sn)\n"}
+,{"stream_name":"stdout","time":2093.143545626,"data":"cod10k: 3038 embedding yazıldı (1553 sn)\n"}
+,{"stream_name":"stderr","time":2101.360757215,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2101.360812688,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2101.685319925,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2101.685364762,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2102.542187515,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2103.635091224,"data":"[NbConvertApp] Writing 292633 bytes to __results__.html\n"}
+]

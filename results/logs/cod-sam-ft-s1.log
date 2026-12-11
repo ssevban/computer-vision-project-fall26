@@ -1,0 +1,45 @@
+[{"stream_name":"stdout","time":1.139741491,"data":"+ git clone --depth 1 --branch sevban/sam https://github.com/ssevban/computer-vision-project-fall26.git /tmp/cod/code\n"}
+,{"stream_name":"stderr","time":1.179165928,"data":"Cloning into '/tmp/cod/code'...\n"}
+,{"stream_name":"stdout","time":1.904949912,"data":"+ git -C /tmp/cod/code log --oneline -1\n"}
+,{"stream_name":"stdout","time":1.9104283199999998,"data":"200fd41 predict_sam ft modu: ince ayarlı decoder tahmini (sam_ft_n\u003cn\u003e_s\u003cseed\u003e, sam_zs_box_j10 ile aynı %10 sapmalı kutu) ve otomatik kutu (sam_auto_s\u003cseed\u003e: U-Net n=all haritası, val'de IoU ile seçilen eşik, en büyük bileşen kutusu, süreye U-Net dahil), sam_utils decoder parametresi, kaggle/sam_ft kernel'i; testler\n"}
+,{"stream_name":"stdout","time":1.91138202,"data":"+ /usr/bin/python3 -m pip install -q segment-anything segmentation-models-pytorch\n"}
+,{"stream_name":"stdout","time":6.378919871,"data":"+ wget -q -O /tmp/cod/sam_vit_b_01ec64.pth https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth\n"}
+,{"stream_name":"stdout","time":8.023809228,"data":"+ nvidia-smi --query-gpu=name,memory.total --format=csv\n"}
+,{"stream_name":"stdout","time":8.0534794,"data":"name, memory.total [MiB]\n"}
+,{"stream_name":"stdout","time":8.053508518,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":8.053519576,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":14.261193309,"data":"data=/kaggle/input/datasets/ahmetyg/cod-sam-data embed=/kaggle/input/notebooks/ssevban/cod-sam-embed/embeddings ft=/kaggle/input/notebooks/ahmetyg/cod-sam-train-s1/out unet=/kaggle/input/datasets/ssevban/cod-sam-unet-ckpt/unet_nall_s1.pt\n"}
+,{"stream_name":"stdout","time":14.26122899,"data":"+ /usr/bin/python3 -m src.predict_sam --mode ft --seed 1 --ft-dir /kaggle/input/notebooks/ahmetyg/cod-sam-train-s1/out --unet-ckpt /kaggle/input/datasets/ssevban/cod-sam-unet-ckpt/unet_nall_s1.pt --embed-root /kaggle/input/notebooks/ssevban/cod-sam-embed/embeddings --out-root /tmp/cod/pred\n"}
+,{"stream_name":"stdout","time":33.295334069,"data":"cihaz=cuda:0\n"}
+,{"stream_name":"stdout","time":214.651785243,"data":"otomatik kutu eşiği s1: 0.3 (val ortalama IoU {0.3: 0.6030582534614205, 0.4: 0.6004125391129583, 0.5: 0.5961734661941923, 0.6: 0.592929080229835, 0.7: 0.5921251878959044})\n"}
+,{"stream_name":"stdout","time":611.182172442,"data":"cod10k_test: 500/2026 (395 sn)\n"}
+,{"stream_name":"stdout","time":1009.57068528,"data":"cod10k_test: 1000/2026 (794 sn)\n"}
+,{"stream_name":"stdout","time":1403.947581931,"data":"cod10k_test: 1500/2026 (1188 sn)\n"}
+,{"stream_name":"stdout","time":1798.877375572,"data":"cod10k_test: 2000/2026 (1583 sn)\n"}
+,{"stream_name":"stdout","time":1820.39594303,"data":"cod10k_test: 2026 görüntü x 6 yöntem (1605 sn)\n"}
+,{"stream_name":"stdout","time":2022.191799899,"data":"camo_test: 250 görüntü x 6 yöntem (202 sn)\n"}
+,{"stream_name":"stdout","time":2402.974693156,"data":"nc4k_test: 500/4121 (381 sn)\n"}
+,{"stream_name":"stdout","time":2785.058291739,"data":"nc4k_test: 1000/4121 (763 sn)\n"}
+,{"stream_name":"stdout","time":3166.535457388,"data":"nc4k_test: 1500/4121 (1144 sn)\n"}
+,{"stream_name":"stdout","time":3549.824120903,"data":"nc4k_test: 2000/4121 (1528 sn)\n"}
+,{"stream_name":"stdout","time":3929.539781015,"data":"nc4k_test: 2500/4121 (1907 sn)\n"}
+,{"stream_name":"stdout","time":4312.589708881,"data":"nc4k_test: 3000/4121 (2290 sn)\n"}
+,{"stream_name":"stdout","time":4690.195372116,"data":"nc4k_test: 3500/4121 (2668 sn)\n"}
+,{"stream_name":"stdout","time":5068.728459845,"data":"nc4k_test: 4000/4121 (3047 sn)\n"}
+,{"stream_name":"stdout","time":5162.071059773,"data":"nc4k_test: 4121 görüntü x 6 yöntem (3140 sn)\n"}
+,{"stream_name":"stdout","time":5526.464009105,"data":"duts_test: 500/1000 (364 sn)\n"}
+,{"stream_name":"stdout","time":5891.107688888,"data":"duts_test: 1000/1000 (729 sn)\n"}
+,{"stream_name":"stdout","time":5891.117840925,"data":"duts_test: 1000 görüntü x 6 yöntem (729 sn)\n"}
+,{"stream_name":"stdout","time":5897.720914228,"data":"arşivlendi: sam_auto_s1\n"}
+,{"stream_name":"stdout","time":5899.367419393,"data":"arşivlendi: sam_ft_n100_s1\n"}
+,{"stream_name":"stdout","time":5901.259799735,"data":"arşivlendi: sam_ft_n250_s1\n"}
+,{"stream_name":"stdout","time":5902.934531478,"data":"arşivlendi: sam_ft_n500_s1\n"}
+,{"stream_name":"stdout","time":5904.625730461,"data":"arşivlendi: sam_ft_n50_s1\n"}
+,{"stream_name":"stdout","time":5906.628854655,"data":"arşivlendi: sam_ft_nall_s1\n"}
+,{"stream_name":"stderr","time":5910.2347642,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5910.234795258,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5910.522802279,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5910.522832321,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5911.415717474,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5912.45520608,"data":"[NbConvertApp] Writing 286646 bytes to __results__.html\n"}
+]
