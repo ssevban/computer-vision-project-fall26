@@ -69,7 +69,7 @@ def _init_worker():
 def _score(job, data_api=None):
     dataset, sid, pred_path = job
     data_api = data_api or _DATA
-    gt = data_api.load_sample(dataset, sid)["mask"]
+    gt = data_api.load_mask(dataset, sid)
     return compute_metrics(read_pred(pred_path), gt)
 
 

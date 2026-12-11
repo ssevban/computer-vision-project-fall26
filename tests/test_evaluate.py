@@ -21,6 +21,9 @@ class FakeData:
     def load_sample(self, dataset, sid):
         return {"image": np.zeros((40, 50, 3), np.uint8), "mask": self.mask, "id": sid}
 
+    def load_mask(self, dataset, sid):
+        return self.mask
+
 
 @pytest.mark.parametrize("name,expected", [
     ("unet_n50_s42", ("42", "50")),
