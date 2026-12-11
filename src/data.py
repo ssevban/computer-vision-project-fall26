@@ -52,8 +52,9 @@ def _paths(dataset, sid):
 
 def load_sample(dataset, sid):
     img_path, gt_path = _paths(dataset, sid)
-    image = cv2.imread(str(img_path), cv2.IMREAD_COLOR)
-    mask = cv2.imread(str(gt_path), cv2.IMREAD_GRAYSCALE)
+    # Windows'ta cv2.imread ASCII dışı yolu açamıyor
+    image = cv2.imdecode(np.fromfile(str(img_path), dtype=np.uint8), cv2.IMREAD_COLOR)
+    mask = cv2.imdecode(np.fromfile(str(gt_path), dtype=np.uint8), cv2.IMREAD_GRAYSCALE)
     if image is None or mask is None:
         raise IOError(f"okunamadı: {img_path} / {gt_path}")
     image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
@@ -65,7 +66,7 @@ def load_sample(dataset, sid):
 
 def load_mask(dataset, sid):
     _, gt_path = _paths(dataset, sid)
-    mask = cv2.imread(str(gt_path), cv2.IMREAD_GRAYSCALE)
+    mask = cv2.imdecode(np.fromfile(str(gt_path), dtype=np.uint8), cv2.IMREAD_GRAYSCALE)
     if mask is None:
         raise IOError(f"okunamadı: {gt_path}")
     return (mask >= 128).astype(np.uint8)

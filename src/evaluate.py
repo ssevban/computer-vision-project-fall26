@@ -20,6 +20,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import cv2
+import numpy as np
 import pandas as pd
 
 from src.metrics import METRIC_NAMES, compute_metrics
@@ -50,7 +51,7 @@ def read_times(path):
 
 
 def read_pred(path):
-    pred = cv2.imread(str(path), cv2.IMREAD_GRAYSCALE)
+    pred = cv2.imdecode(np.fromfile(str(path), dtype=np.uint8), cv2.IMREAD_GRAYSCALE)
     if pred is None:
         raise IOError(f"okunamadı: {path}")
     return pred
