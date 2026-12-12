@@ -1,3 +1,4 @@
+secrets/
 data/
 embeddings/
 checkpoints/
@@ -22,3 +23,5 @@ venv/
 
 gradio_cached_examples/
 flagged/
+CLAUDE.md
+.gradio/

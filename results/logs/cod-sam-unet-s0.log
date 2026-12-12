@@ -1,0 +1,244 @@
+[{"stream_name":"stdout","time":0.968345694,"data":"+ git clone --depth 1 https://github.com/ssevban/computer-vision-project-fall26.git /kaggle/working/code\n"}
+,{"stream_name":"stderr","time":1.058213594,"data":"Cloning into '/kaggle/working/code'...\n"}
+,{"stream_name":"stdout","time":1.5516133060000001,"data":"+ git -C /kaggle/working/code log --oneline -1\n"}
+,{"stream_name":"stdout","time":1.5565120700000001,"data":"bdaeb38 Merge pull request #3 from ssevban/ahmet/eval\n"}
+,{"stream_name":"stdout","time":1.55726333,"data":"+ /usr/bin/python3 -m pip install -q segmentation-models-pytorch\n"}
+,{"stream_name":"stdout","time":10.703839153,"data":"COD_DATA_ROOT = /kaggle/input/datasets/ahmetyg/cod-sam-data\n"}
+,{"stream_name":"stdout","time":10.703878886,"data":"+ nvidia-smi --query-gpu=name,memory.total --format=csv\n"}
+,{"stream_name":"stdout","time":10.734441442,"data":"name, memory.total [MiB]\n"}
+,{"stream_name":"stdout","time":10.734473518,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":10.73452746,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":10.74184572,"data":"+ /usr/bin/python3 -m src.train_unet --n all --seed 0 --num-workers 4\n"}
+,{"stream_name":"stdout","time":26.360523096,"data":"[unet_nall_s0] train=3634 val=404 cihaz=cuda\n"}
+,{"stream_name":"stderr","time":26.797466041,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":226.939445103,"data":"[unet_nall_s0] epoch   1 train=1.1091 val=0.8511 *\n"}
+,{"stream_name":"stdout","time":288.449496633,"data":"[unet_nall_s0] epoch   2 train=0.6870 val=0.6706 *\n"}
+,{"stream_name":"stdout","time":348.94583071,"data":"[unet_nall_s0] epoch   3 train=0.5395 val=0.6226 *\n"}
+,{"stream_name":"stdout","time":409.362828913,"data":"[unet_nall_s0] epoch   4 train=0.4665 val=0.5978 *\n"}
+,{"stream_name":"stdout","time":469.62293263,"data":"[unet_nall_s0] epoch   5 train=0.4060 val=0.5852 *\n"}
+,{"stream_name":"stdout","time":529.933980536,"data":"[unet_nall_s0] epoch   6 train=0.3658 val=0.6013\n"}
+,{"stream_name":"stdout","time":590.284410467,"data":"[unet_nall_s0] epoch   7 train=0.3384 val=0.6271\n"}
+,{"stream_name":"stdout","time":650.691490032,"data":"[unet_nall_s0] epoch   8 train=0.3179 val=0.6495\n"}
+,{"stream_name":"stdout","time":710.980456081,"data":"[unet_nall_s0] epoch   9 train=0.3062 val=0.6394\n"}
+,{"stream_name":"stdout","time":771.573263018,"data":"[unet_nall_s0] epoch  10 train=0.2909 val=0.5993\n"}
+,{"stream_name":"stdout","time":832.112317591,"data":"[unet_nall_s0] epoch  11 train=0.2833 val=0.6243\n"}
+,{"stream_name":"stdout","time":892.724741463,"data":"[unet_nall_s0] epoch  12 train=0.2714 val=0.6448\n"}
+,{"stream_name":"stdout","time":953.440720594,"data":"[unet_nall_s0] epoch  13 train=0.2538 val=0.5679 *\n"}
+,{"stream_name":"stdout","time":1014.028045322,"data":"[unet_nall_s0] epoch  14 train=0.2507 val=0.6468\n"}
+,{"stream_name":"stdout","time":1074.455803437,"data":"[unet_nall_s0] epoch  15 train=0.2662 val=0.6387\n"}
+,{"stream_name":"stdout","time":1134.621971293,"data":"[unet_nall_s0] epoch  16 train=0.2314 val=0.6439\n"}
+,{"stream_name":"stdout","time":1195.280555515,"data":"[unet_nall_s0] epoch  17 train=0.2413 val=0.6420\n"}
+,{"stream_name":"stdout","time":1255.512146006,"data":"[unet_nall_s0] epoch  18 train=0.2467 val=0.6368\n"}
+,{"stream_name":"stdout","time":1315.662291372,"data":"[unet_nall_s0] epoch  19 train=0.2107 val=0.6430\n"}
+,{"stream_name":"stdout","time":1376.018469768,"data":"[unet_nall_s0] epoch  20 train=0.2083 val=0.6273\n"}
+,{"stream_name":"stdout","time":1436.527541807,"data":"[unet_nall_s0] epoch  21 train=0.2052 val=0.6641\n"}
+,{"stream_name":"stdout","time":1496.709186543,"data":"[unet_nall_s0] epoch  22 train=0.2101 val=0.7150\n"}
+,{"stream_name":"stdout","time":1556.92074412,"data":"[unet_nall_s0] epoch  23 train=0.2148 val=0.6558\n"}
+,{"stream_name":"stdout","time":1556.920788048,"data":"[unet_nall_s0] 10 epoch iyileşme yok, durduruluyor\n"}
+,{"stream_name":"stdout","time":1556.92138077,"data":"[unet_nall_s0] en iyi epoch 13, val=0.5679\n"}
+,{"stream_name":"stdout","time":1573.571899349,"data":"[unet_nall_s0] val: 404 tahmin yazıldı (preds_val/)\n"}
+,{"stream_name":"stdout","time":2068.450059325,"data":"[unet_nall_s0] cod10k_test: 2026 tahmin yazıldı (preds/)\n"}
+,{"stream_name":"stdout","time":2125.579898312,"data":"[unet_nall_s0] camo_test: 250 tahmin yazıldı (preds/)\n"}
+,{"stream_name":"stdout","time":3027.732351479,"data":"[unet_nall_s0] nc4k_test: 4121 tahmin yazıldı (preds/)\n"}
+,{"stream_name":"stdout","time":3196.250917074,"data":"[unet_nall_s0] duts_test: 1000 tahmin yazıldı (preds/)\n"}
+,{"stream_name":"stdout","time":3202.650494505,"data":"+ /usr/bin/python3 -m src.train_unet --n 500 --seed 0 --num-workers 4\n"}
+,{"stream_name":"stdout","time":3206.880219773,"data":"[unet_n500_s0] train=500 val=404 cihaz=cuda\n"}
+,{"stream_name":"stdout","time":3221.018541436,"data":"[unet_n500_s0] epoch   1 train=1.5783 val=1.5411 *\n"}
+,{"stream_name":"stdout","time":3233.870323963,"data":"[unet_n500_s0] epoch   2 train=1.3009 val=1.2249 *\n"}
+,{"stream_name":"stdout","time":3246.399089152,"data":"[unet_n500_s0] epoch   3 train=1.0677 val=1.0737 *\n"}
+,{"stream_name":"stdout","time":3258.701339726,"data":"[unet_n500_s0] epoch   4 train=0.9332 val=0.9994 *\n"}
+,{"stream_name":"stdout","time":3270.938533333,"data":"[unet_n500_s0] epoch   5 train=0.8369 val=0.9391 *\n"}
+,{"stream_name":"stdout","time":3283.132436858,"data":"[unet_n500_s0] epoch   6 train=0.7620 val=0.9372 *\n"}
+,{"stream_name":"stdout","time":3295.325478609,"data":"[unet_n500_s0] epoch   7 train=0.6913 val=0.8704 *\n"}
+,{"stream_name":"stdout","time":3307.803509072,"data":"[unet_n500_s0] epoch   8 train=0.6302 val=0.8293 *\n"}
+,{"stream_name":"stdout","time":3320.371011211,"data":"[unet_n500_s0] epoch   9 train=0.5748 val=0.7967 *\n"}
+,{"stream_name":"stdout","time":3333.0480973,"data":"[unet_n500_s0] epoch  10 train=0.5325 val=0.7966 *\n"}
+,{"stream_name":"stdout","time":3345.583008082,"data":"[unet_n500_s0] epoch  11 train=0.5003 val=0.8363\n"}
+,{"stream_name":"stdout","time":3357.800695707,"data":"[unet_n500_s0] epoch  12 train=0.4629 val=0.8845\n"}
+,{"stream_name":"stdout","time":3370.094820566,"data":"[unet_n500_s0] epoch  13 train=0.4452 val=0.7909 *\n"}
+,{"stream_name":"stdout","time":3382.693953359,"data":"[unet_n500_s0] epoch  14 train=0.4347 val=0.7816 *\n"}
+,{"stream_name":"stdout","time":3394.959200422,"data":"[unet_n500_s0] epoch  15 train=0.3982 val=0.7794 *\n"}
+,{"stream_name":"stdout","time":3407.437414681,"data":"[unet_n500_s0] epoch  16 train=0.3528 val=0.7518 *\n"}
+,{"stream_name":"stdout","time":3419.529390277,"data":"[unet_n500_s0] epoch  17 train=0.3304 val=0.7580\n"}
+,{"stream_name":"stdout","time":3431.703776206,"data":"[unet_n500_s0] epoch  18 train=0.2998 val=0.7787\n"}
+,{"stream_name":"stdout","time":3444.033447546,"data":"[unet_n500_s0] epoch  19 train=0.2789 val=0.7804\n"}
+,{"stream_name":"stdout","time":3456.081077289,"data":"[unet_n500_s0] epoch  20 train=0.2530 val=0.8366\n"}
+,{"stream_name":"stdout","time":3468.248202807,"data":"[unet_n500_s0] epoch  21 train=0.2515 val=0.8782\n"}
+,{"stream_name":"stdout","time":3480.33705219,"data":"[unet_n500_s0] epoch  22 train=0.2396 val=0.7322 *\n"}
+,{"stream_name":"stdout","time":3492.670084924,"data":"[unet_n500_s0] epoch  23 train=0.2213 val=0.7783\n"}
+,{"stream_name":"stdout","time":3504.967747952,"data":"[unet_n500_s0] epoch  24 train=0.2100 val=0.7803\n"}
+,{"stream_name":"stdout","time":3517.206367004,"data":"[unet_n500_s0] epoch  25 train=0.1942 val=0.8041\n"}
+,{"stream_name":"stdout","time":3529.402140637,"data":"[unet_n500_s0] epoch  26 train=0.1880 val=0.8815\n"}
+,{"stream_name":"stdout","time":3541.870785178,"data":"[unet_n500_s0] epoch  27 train=0.1800 val=0.8141\n"}
+,{"stream_name":"stdout","time":3554.173770471,"data":"[unet_n500_s0] epoch  28 train=0.1704 val=0.8921\n"}
+,{"stream_name":"stdout","time":3566.45968475,"data":"[unet_n500_s0] epoch  29 train=0.1921 val=0.8872\n"}
+,{"stream_name":"stdout","time":3578.742196474,"data":"[unet_n500_s0] epoch  30 train=0.2515 val=0.9220\n"}
+,{"stream_name":"stdout","time":3591.036523555,"data":"[unet_n500_s0] epoch  31 train=0.2461 val=0.8361\n"}
+,{"stream_name":"stdout","time":3603.160105005,"data":"[unet_n500_s0] epoch  32 train=0.1984 val=0.7704\n"}
+,{"stream_name":"stdout","time":3603.160676488,"data":"[unet_n500_s0] 10 epoch iyileşme yok, durduruluyor\n"}
+,{"stream_name":"stdout","time":3603.160881165,"data":"[unet_n500_s0] en iyi epoch 22, val=0.7322\n"}
+,{"stream_name":"stdout","time":3620.078105393,"data":"[unet_n500_s0] val: 404 tahmin yazıldı (preds_val/)\n"}
+,{"stream_name":"stdout","time":3701.033373667,"data":"[unet_n500_s0] cod10k_test: 2026 tahmin yazıldı (preds/)\n"}
+,{"stream_name":"stdout","time":3710.598012264,"data":"[unet_n500_s0] camo_test: 250 tahmin yazıldı (preds/)\n"}
+,{"stream_name":"stdout","time":3844.82704371,"data":"[unet_n500_s0] nc4k_test: 4121 tahmin yazıldı (preds/)\n"}
+,{"stream_name":"stdout","time":3872.114888635,"data":"[unet_n500_s0] duts_test: 1000 tahmin yazıldı (preds/)\n"}
+,{"stream_name":"stdout","time":3875.280133596,"data":"+ /usr/bin/python3 -m src.train_unet --n 250 --seed 0 --num-workers 4\n"}
+,{"stream_name":"stdout","time":3879.382323308,"data":"[unet_n250_s0] train=250 val=404 cihaz=cuda\n"}
+,{"stream_name":"stdout","time":3889.566964994,"data":"[unet_n250_s0] epoch   1 train=1.6880 val=1.6658 *\n"}
+,{"stream_name":"stdout","time":3898.075881563,"data":"[unet_n250_s0] epoch   2 train=1.4369 val=1.4167 *\n"}
+,{"stream_name":"stdout","time":3906.4859471,"data":"[unet_n250_s0] epoch   3 train=1.3096 val=1.2761 *\n"}
+,{"stream_name":"stdout","time":3915.369988892,"data":"[unet_n250_s0] epoch   4 train=1.1572 val=1.1814 *\n"}
+,{"stream_name":"stdout","time":3923.930017294,"data":"[unet_n250_s0] epoch   5 train=1.0514 val=1.1144 *\n"}
+,{"stream_name":"stdout","time":3932.702008488,"data":"[unet_n250_s0] epoch   6 train=0.9870 val=1.0923 *\n"}
+,{"stream_name":"stdout","time":3941.346735092,"data":"[unet_n250_s0] epoch   7 train=0.9195 val=1.0480 *\n"}
+,{"stream_name":"stdout","time":3949.997245433,"data":"[unet_n250_s0] epoch   8 train=0.8648 val=1.0070 *\n"}
+,{"stream_name":"stdout","time":3958.447382852,"data":"[unet_n250_s0] epoch   9 train=0.8165 val=1.0003 *\n"}
+,{"stream_name":"stdout","time":3966.92283801,"data":"[unet_n250_s0] epoch  10 train=0.7759 val=0.9599 *\n"}
+,{"stream_name":"stdout","time":3975.170274528,"data":"[unet_n250_s0] epoch  11 train=0.7474 val=0.9611\n"}
+,{"stream_name":"stdout","time":3983.58492029,"data":"[unet_n250_s0] epoch  12 train=0.7073 val=0.9455 *\n"}
+,{"stream_name":"stdout","time":3992.255418039,"data":"[unet_n250_s0] epoch  13 train=0.6745 val=0.9068 *\n"}
+,{"stream_name":"stdout","time":4001.004387824,"data":"[unet_n250_s0] epoch  14 train=0.6562 val=0.9782\n"}
+,{"stream_name":"stdout","time":4009.484012318,"data":"[unet_n250_s0] epoch  15 train=0.6207 val=0.8978 *\n"}
+,{"stream_name":"stdout","time":4018.042122976,"data":"[unet_n250_s0] epoch  16 train=0.5840 val=0.8888 *\n"}
+,{"stream_name":"stdout","time":4026.600242738,"data":"[unet_n250_s0] epoch  17 train=0.5504 val=0.8765 *\n"}
+,{"stream_name":"stdout","time":4035.281891597,"data":"[unet_n250_s0] epoch  18 train=0.5294 val=0.8534 *\n"}
+,{"stream_name":"stdout","time":4043.717938694,"data":"[unet_n250_s0] epoch  19 train=0.5115 val=0.8541\n"}
+,{"stream_name":"stdout","time":4052.292125608,"data":"[unet_n250_s0] epoch  20 train=0.4881 val=0.8491 *\n"}
+,{"stream_name":"stdout","time":4060.921363945,"data":"[unet_n250_s0] epoch  21 train=0.4700 val=0.8267 *\n"}
+,{"stream_name":"stdout","time":4069.763689156,"data":"[unet_n250_s0] epoch  22 train=0.4361 val=0.8343\n"}
+,{"stream_name":"stdout","time":4078.494401787,"data":"[unet_n250_s0] epoch  23 train=0.4132 val=0.7948 *\n"}
+,{"stream_name":"stdout","time":4087.04950906,"data":"[unet_n250_s0] epoch  24 train=0.3937 val=0.8115\n"}
+,{"stream_name":"stdout","time":4095.335945209,"data":"[unet_n250_s0] epoch  25 train=0.3910 val=0.8232\n"}
+,{"stream_name":"stdout","time":4103.927829705,"data":"[unet_n250_s0] epoch  26 train=0.3848 val=0.8173\n"}
+,{"stream_name":"stdout","time":4112.314900736,"data":"[unet_n250_s0] epoch  27 train=0.3567 val=0.8500\n"}
+,{"stream_name":"stdout","time":4120.734428499,"data":"[unet_n250_s0] epoch  28 train=0.3396 val=0.7963\n"}
+,{"stream_name":"stdout","time":4129.235045633,"data":"[unet_n250_s0] epoch  29 train=0.3222 val=0.8372\n"}
+,{"stream_name":"stdout","time":4137.718691839,"data":"[unet_n250_s0] epoch  30 train=0.3055 val=0.8288\n"}
+,{"stream_name":"stdout","time":4146.222950002,"data":"[unet_n250_s0] epoch  31 train=0.3021 val=0.7988\n"}
+,{"stream_name":"stdout","time":4154.507583828,"data":"[unet_n250_s0] epoch  32 train=0.2891 val=0.8325\n"}
+,{"stream_name":"stdout","time":4163.001264225,"data":"[unet_n250_s0] epoch  33 train=0.2726 val=0.8160\n"}
+,{"stream_name":"stdout","time":4163.001344845,"data":"[unet_n250_s0] 10 epoch iyileşme yok, durduruluyor\n"}
+,{"stream_name":"stdout","time":4163.001870436,"data":"[unet_n250_s0] en iyi epoch 23, val=0.7948\n"}
+,{"stream_name":"stdout","time":4180.484485759,"data":"[unet_n250_s0] val: 404 tahmin yazıldı (preds_val/)\n"}
+,{"stream_name":"stdout","time":4265.045226168,"data":"[unet_n250_s0] cod10k_test: 2026 tahmin yazıldı (preds/)\n"}
+,{"stream_name":"stdout","time":4274.969602348,"data":"[unet_n250_s0] camo_test: 250 tahmin yazıldı (preds/)\n"}
+,{"stream_name":"stdout","time":4411.956597539,"data":"[unet_n250_s0] nc4k_test: 4121 tahmin yazıldı (preds/)\n"}
+,{"stream_name":"stdout","time":4439.683022405,"data":"[unet_n250_s0] duts_test: 1000 tahmin yazıldı (preds/)\n"}
+,{"stream_name":"stdout","time":4443.025532103,"data":"+ /usr/bin/python3 -m src.train_unet --n 100 --seed 0 --num-workers 4\n"}
+,{"stream_name":"stdout","time":4447.102198795,"data":"[unet_n100_s0] train=100 val=404 cihaz=cuda\n"}
+,{"stream_name":"stdout","time":4454.778308819,"data":"[unet_n100_s0] epoch   1 train=1.8109 val=2.3413 *\n"}
+,{"stream_name":"stdout","time":4460.970693451,"data":"[unet_n100_s0] epoch   2 train=1.5698 val=1.7027 *\n"}
+,{"stream_name":"stdout","time":4467.249485038,"data":"[unet_n100_s0] epoch   3 train=1.4851 val=1.5363 *\n"}
+,{"stream_name":"stdout","time":4473.545514301,"data":"[unet_n100_s0] epoch   4 train=1.4348 val=1.4884 *\n"}
+,{"stream_name":"stdout","time":4479.792270713,"data":"[unet_n100_s0] epoch   5 train=1.3848 val=1.4420 *\n"}
+,{"stream_name":"stdout","time":4486.146736216,"data":"[unet_n100_s0] epoch   6 train=1.3283 val=1.3819 *\n"}
+,{"stream_name":"stdout","time":4492.375371418,"data":"[unet_n100_s0] epoch   7 train=1.2592 val=1.3372 *\n"}
+,{"stream_name":"stdout","time":4498.741475122,"data":"[unet_n100_s0] epoch   8 train=1.2037 val=1.2993 *\n"}
+,{"stream_name":"stdout","time":4504.893598889,"data":"[unet_n100_s0] epoch   9 train=1.1425 val=1.2482 *\n"}
+,{"stream_name":"stdout","time":4511.156194858,"data":"[unet_n100_s0] epoch  10 train=1.0797 val=1.2186 *\n"}
+,{"stream_name":"stdout","time":4517.23156435,"data":"[unet_n100_s0] epoch  11 train=1.0457 val=1.1670 *\n"}
+,{"stream_name":"stdout","time":4523.530820192,"data":"[unet_n100_s0] epoch  12 train=1.0136 val=1.1446 *\n"}
+,{"stream_name":"stdout","time":4529.717877201,"data":"[unet_n100_s0] epoch  13 train=0.9854 val=1.1259 *\n"}
+,{"stream_name":"stdout","time":4536.242589786,"data":"[unet_n100_s0] epoch  14 train=0.9625 val=1.1064 *\n"}
+,{"stream_name":"stdout","time":4542.356804946,"data":"[unet_n100_s0] epoch  15 train=0.9404 val=1.0876 *\n"}
+,{"stream_name":"stdout","time":4548.53609722,"data":"[unet_n100_s0] epoch  16 train=0.9088 val=1.0732 *\n"}
+,{"stream_name":"stdout","time":4555.052183698,"data":"[unet_n100_s0] epoch  17 train=0.8898 val=1.0597 *\n"}
+,{"stream_name":"stdout","time":4561.003295364,"data":"[unet_n100_s0] epoch  18 train=0.8835 val=1.1231\n"}
+,{"stream_name":"stdout","time":4567.092804146,"data":"[unet_n100_s0] epoch  19 train=0.8494 val=1.0784\n"}
+,{"stream_name":"stdout","time":4573.253955021,"data":"[unet_n100_s0] epoch  20 train=0.8331 val=1.0501 *\n"}
+,{"stream_name":"stdout","time":4579.384618613,"data":"[unet_n100_s0] epoch  21 train=0.8110 val=1.0156 *\n"}
+,{"stream_name":"stdout","time":4585.421556063,"data":"[unet_n100_s0] epoch  22 train=0.7869 val=0.9957 *\n"}
+,{"stream_name":"stdout","time":4591.496586464,"data":"[unet_n100_s0] epoch  23 train=0.7694 val=1.0027\n"}
+,{"stream_name":"stdout","time":4597.535184107,"data":"[unet_n100_s0] epoch  24 train=0.7544 val=0.9922 *\n"}
+,{"stream_name":"stdout","time":4603.484522197,"data":"[unet_n100_s0] epoch  25 train=0.7366 val=0.9752 *\n"}
+,{"stream_name":"stdout","time":4609.453918551,"data":"[unet_n100_s0] epoch  26 train=0.7256 val=0.9852\n"}
+,{"stream_name":"stdout","time":4615.48849446,"data":"[unet_n100_s0] epoch  27 train=0.7060 val=0.9432 *\n"}
+,{"stream_name":"stdout","time":4621.495319696,"data":"[unet_n100_s0] epoch  28 train=0.6971 val=0.9527\n"}
+,{"stream_name":"stdout","time":4627.654683828,"data":"[unet_n100_s0] epoch  29 train=0.6804 val=0.9511\n"}
+,{"stream_name":"stdout","time":4633.8490208,"data":"[unet_n100_s0] epoch  30 train=0.6648 val=0.9484\n"}
+,{"stream_name":"stdout","time":4640.000602179,"data":"[unet_n100_s0] epoch  31 train=0.6567 val=0.9666\n"}
+,{"stream_name":"stdout","time":4645.942559488,"data":"[unet_n100_s0] epoch  32 train=0.6465 val=0.9540\n"}
+,{"stream_name":"stdout","time":4652.036659814,"data":"[unet_n100_s0] epoch  33 train=0.6272 val=0.9338 *\n"}
+,{"stream_name":"stdout","time":4658.137627076,"data":"[unet_n100_s0] epoch  34 train=0.6178 val=0.9405\n"}
+,{"stream_name":"stdout","time":4664.066727154,"data":"[unet_n100_s0] epoch  35 train=0.6052 val=1.0095\n"}
+,{"stream_name":"stdout","time":4669.971279716,"data":"[unet_n100_s0] epoch  36 train=0.5981 val=0.9357\n"}
+,{"stream_name":"stdout","time":4675.940985029,"data":"[unet_n100_s0] epoch  37 train=0.5854 val=0.9520\n"}
+,{"stream_name":"stdout","time":4682.002609826,"data":"[unet_n100_s0] epoch  38 train=0.5700 val=0.9428\n"}
+,{"stream_name":"stdout","time":4688.116438182,"data":"[unet_n100_s0] epoch  39 train=0.5602 val=0.9232 *\n"}
+,{"stream_name":"stdout","time":4694.308248778,"data":"[unet_n100_s0] epoch  40 train=0.5464 val=0.9165 *\n"}
+,{"stream_name":"stdout","time":4700.513079533,"data":"[unet_n100_s0] epoch  41 train=0.5347 val=0.9044 *\n"}
+,{"stream_name":"stdout","time":4706.536609418,"data":"[unet_n100_s0] epoch  42 train=0.5258 val=0.9171\n"}
+,{"stream_name":"stdout","time":4712.725226245,"data":"[unet_n100_s0] epoch  43 train=0.5149 val=0.9031 *\n"}
+,{"stream_name":"stdout","time":4719.026342984,"data":"[unet_n100_s0] epoch  44 train=0.5019 val=0.8984 *\n"}
+,{"stream_name":"stdout","time":4725.330931303,"data":"[unet_n100_s0] epoch  45 train=0.4961 val=0.8704 *\n"}
+,{"stream_name":"stdout","time":4731.392478092,"data":"[unet_n100_s0] epoch  46 train=0.4874 val=0.9277\n"}
+,{"stream_name":"stdout","time":4737.528119385,"data":"[unet_n100_s0] epoch  47 train=0.4816 val=0.8769\n"}
+,{"stream_name":"stdout","time":4743.650548823,"data":"[unet_n100_s0] epoch  48 train=0.4668 val=0.9252\n"}
+,{"stream_name":"stdout","time":4749.51346149,"data":"[unet_n100_s0] epoch  49 train=0.4552 val=0.9216\n"}
+,{"stream_name":"stdout","time":4755.692884213,"data":"[unet_n100_s0] epoch  50 train=0.4567 val=0.9250\n"}
+,{"stream_name":"stdout","time":4755.693554736,"data":"[unet_n100_s0] en iyi epoch 45, val=0.8704\n"}
+,{"stream_name":"stdout","time":4772.983945967,"data":"[unet_n100_s0] val: 404 tahmin yazıldı (preds_val/)\n"}
+,{"stream_name":"stdout","time":4856.684801918,"data":"[unet_n100_s0] cod10k_test: 2026 tahmin yazıldı (preds/)\n"}
+,{"stream_name":"stdout","time":4866.359533378,"data":"[unet_n100_s0] camo_test: 250 tahmin yazıldı (preds/)\n"}
+,{"stream_name":"stdout","time":5002.272385315,"data":"[unet_n100_s0] nc4k_test: 4121 tahmin yazıldı (preds/)\n"}
+,{"stream_name":"stdout","time":5029.631987502,"data":"[unet_n100_s0] duts_test: 1000 tahmin yazıldı (preds/)\n"}
+,{"stream_name":"stdout","time":5032.870939987,"data":"+ /usr/bin/python3 -m src.train_unet --n 50 --seed 0 --num-workers 4\n"}
+,{"stream_name":"stdout","time":5036.942091348,"data":"[unet_n50_s0] train=50 val=404 cihaz=cuda\n"}
+,{"stream_name":"stdout","time":5044.140407305,"data":"[unet_n50_s0] epoch   1 train=1.8745 val=2.5512 *\n"}
+,{"stream_name":"stdout","time":5049.620720231,"data":"[unet_n50_s0] epoch   2 train=1.6412 val=1.9448 *\n"}
+,{"stream_name":"stdout","time":5054.914833951,"data":"[unet_n50_s0] epoch   3 train=1.5339 val=1.6780 *\n"}
+,{"stream_name":"stdout","time":5060.256757472,"data":"[unet_n50_s0] epoch   4 train=1.4725 val=1.6035 *\n"}
+,{"stream_name":"stdout","time":5067.810468118,"data":"[unet_n50_s0] epoch   5 train=1.4504 val=1.5703 *\n"}
+,{"stream_name":"stdout","time":5073.393618399,"data":"[unet_n50_s0] epoch   6 train=1.4067 val=1.5286 *\n"}
+,{"stream_name":"stdout","time":5078.755282516,"data":"[unet_n50_s0] epoch   7 train=1.3804 val=1.4986 *\n"}
+,{"stream_name":"stdout","time":5084.219952149,"data":"[unet_n50_s0] epoch   8 train=1.3579 val=1.4758 *\n"}
+,{"stream_name":"stdout","time":5089.509507759,"data":"[unet_n50_s0] epoch   9 train=1.3233 val=1.4517 *\n"}
+,{"stream_name":"stdout","time":5094.967660742,"data":"[unet_n50_s0] epoch  10 train=1.2893 val=1.4384 *\n"}
+,{"stream_name":"stdout","time":5100.377843924,"data":"[unet_n50_s0] epoch  11 train=1.2636 val=1.4075 *\n"}
+,{"stream_name":"stdout","time":5105.742737724,"data":"[unet_n50_s0] epoch  12 train=1.2368 val=1.3765 *\n"}
+,{"stream_name":"stdout","time":5111.207981563,"data":"[unet_n50_s0] epoch  13 train=1.1988 val=1.3457 *\n"}
+,{"stream_name":"stdout","time":5116.758402354,"data":"[unet_n50_s0] epoch  14 train=1.1607 val=1.3205 *\n"}
+,{"stream_name":"stdout","time":5122.189192108,"data":"[unet_n50_s0] epoch  15 train=1.1207 val=1.2877 *\n"}
+,{"stream_name":"stdout","time":5127.580641815,"data":"[unet_n50_s0] epoch  16 train=1.0799 val=1.2622 *\n"}
+,{"stream_name":"stdout","time":5132.855651138,"data":"[unet_n50_s0] epoch  17 train=1.0453 val=1.2403 *\n"}
+,{"stream_name":"stdout","time":5138.191001228,"data":"[unet_n50_s0] epoch  18 train=1.0291 val=1.2178 *\n"}
+,{"stream_name":"stdout","time":5143.352647663,"data":"[unet_n50_s0] epoch  19 train=0.9983 val=1.2184\n"}
+,{"stream_name":"stdout","time":5148.575202016,"data":"[unet_n50_s0] epoch  20 train=0.9847 val=1.1966 *\n"}
+,{"stream_name":"stdout","time":5153.972675275,"data":"[unet_n50_s0] epoch  21 train=0.9658 val=1.1822 *\n"}
+,{"stream_name":"stdout","time":5159.300874467,"data":"[unet_n50_s0] epoch  22 train=0.9378 val=1.1689 *\n"}
+,{"stream_name":"stdout","time":5164.569239496,"data":"[unet_n50_s0] epoch  23 train=0.9282 val=1.1636 *\n"}
+,{"stream_name":"stdout","time":5169.835280588,"data":"[unet_n50_s0] epoch  24 train=0.9119 val=1.1744\n"}
+,{"stream_name":"stdout","time":5175.394561324,"data":"[unet_n50_s0] epoch  25 train=0.8839 val=1.1506 *\n"}
+,{"stream_name":"stdout","time":5180.739011624,"data":"[unet_n50_s0] epoch  26 train=0.8809 val=1.1459 *\n"}
+,{"stream_name":"stdout","time":5185.94559574,"data":"[unet_n50_s0] epoch  27 train=0.8634 val=1.1467\n"}
+,{"stream_name":"stdout","time":5191.378939338,"data":"[unet_n50_s0] epoch  28 train=0.8533 val=1.1376 *\n"}
+,{"stream_name":"stdout","time":5196.679195828,"data":"[unet_n50_s0] epoch  29 train=0.8354 val=1.1158 *\n"}
+,{"stream_name":"stdout","time":5202.130867776,"data":"[unet_n50_s0] epoch  30 train=0.8251 val=1.1023 *\n"}
+,{"stream_name":"stdout","time":5207.500248247,"data":"[unet_n50_s0] epoch  31 train=0.8243 val=1.0894 *\n"}
+,{"stream_name":"stdout","time":5212.902272452,"data":"[unet_n50_s0] epoch  32 train=0.8042 val=1.1227\n"}
+,{"stream_name":"stdout","time":5217.983021332,"data":"[unet_n50_s0] epoch  33 train=0.7984 val=1.1072\n"}
+,{"stream_name":"stdout","time":5223.377466822,"data":"[unet_n50_s0] epoch  34 train=0.7915 val=1.0780 *\n"}
+,{"stream_name":"stdout","time":5228.564832224,"data":"[unet_n50_s0] epoch  35 train=0.7841 val=1.0835\n"}
+,{"stream_name":"stdout","time":5233.761367785,"data":"[unet_n50_s0] epoch  36 train=0.7782 val=1.0806\n"}
+,{"stream_name":"stdout","time":5239.000093837,"data":"[unet_n50_s0] epoch  37 train=0.7634 val=1.0884\n"}
+,{"stream_name":"stdout","time":5244.530594548,"data":"[unet_n50_s0] epoch  38 train=0.7605 val=1.0855\n"}
+,{"stream_name":"stdout","time":5249.668101306,"data":"[unet_n50_s0] epoch  39 train=0.7447 val=1.0834\n"}
+,{"stream_name":"stdout","time":5255.202732644,"data":"[unet_n50_s0] epoch  40 train=0.7250 val=1.0921\n"}
+,{"stream_name":"stdout","time":5260.509835599,"data":"[unet_n50_s0] epoch  41 train=0.7139 val=1.1134\n"}
+,{"stream_name":"stdout","time":5265.700724793,"data":"[unet_n50_s0] epoch  42 train=0.7081 val=1.1003\n"}
+,{"stream_name":"stdout","time":5270.701288624,"data":"[unet_n50_s0] epoch  43 train=0.7031 val=1.0875\n"}
+,{"stream_name":"stdout","time":5275.86626474,"data":"[unet_n50_s0] epoch  44 train=0.6870 val=1.0829\n"}
+,{"stream_name":"stdout","time":5275.866316893,"data":"[unet_n50_s0] 10 epoch iyileşme yok, durduruluyor\n"}
+,{"stream_name":"stdout","time":5275.86694819,"data":"[unet_n50_s0] en iyi epoch 34, val=1.0780\n"}
+,{"stream_name":"stdout","time":5294.642784744,"data":"[unet_n50_s0] val: 404 tahmin yazıldı (preds_val/)\n"}
+,{"stream_name":"stdout","time":5386.177113742,"data":"[unet_n50_s0] cod10k_test: 2026 tahmin yazıldı (preds/)\n"}
+,{"stream_name":"stdout","time":5396.541145119,"data":"[unet_n50_s0] camo_test: 250 tahmin yazıldı (preds/)\n"}
+,{"stream_name":"stdout","time":5540.956635572,"data":"[unet_n50_s0] nc4k_test: 4121 tahmin yazıldı (preds/)\n"}
+,{"stream_name":"stdout","time":5568.962362014,"data":"[unet_n50_s0] duts_test: 1000 tahmin yazıldı (preds/)\n"}
+,{"stream_name":"stderr","time":5574.69999009,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5574.700044982,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5574.906055604,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5574.90609794,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5575.648580122,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5576.583808397,"data":"[NbConvertApp] Writing 284219 bytes to __results__.html\n"}
+]
