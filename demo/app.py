@@ -30,8 +30,23 @@ from src.train_unet import load_model
 SEED = 42
 CKPT = ROOT / "checkpoints"
 COLORS = {"zs": (255, 80, 80), "ft": (80, 200, 80), "unet": (80, 140, 255), "auto": (255, 170, 0), "gt": (255, 255, 255)}
-TITLES = {"zs": "SAM sıfır-atış", "ft": f"SAM ince ayar (n=all, s{SEED})", "unet": f"U-Net (n=all, s{SEED})",
-          "auto": f"SAM otomatik kutu (s{SEED})", "gt": "Gerçek maske"}
+TITLES = {
+    "zs": "SAM zero-shot",
+    "ft": f"SAM fine-tuned (decoder, n=all, seed {SEED})",
+    "unet": f"U-Net baseline (n=all, seed {SEED})",
+    "auto": "Auto-box: U-Net → box → SAM fine-tuned",
+    "gt": "Ground truth",
+}
+
+INTRO = """## Camouflaged object segmentation: SAM vs U-Net
+
+Aynı görüntüde dört yöntemin segmentation sonucu yan yana gösterilir. Her panelde modelin nesne dediği bölge renkli boyanır."""
+
+GROUP_A = """### A. Prompt'lu modeller
+Bu iki panel senin verdiğin box ya da point prompt'uyla çalışır. Zero-shot SAM, Meta'nın yayımladığı SAM'in hiç eğitilmemiş halidir. Fine-tuned SAM'de sadece mask decoder kamufle verisiyle eğitildi, image encoder dokunulmadı."""
+
+GROUP_B = """### B. Prompt'suz yöntemler
+Bu iki panel görüntü gelince kendiliğinden çalışır. U-Net projedeki baseline modeldir ve görüntüden maskeyi doğrudan üretir. Auto-box bir pipeline'dır: U-Net'in bulduğu en büyük bölgenin etrafına box çizilir ve bu box fine-tuned SAM'e prompt olarak verilir."""
 
 _M = {}
 
@@ -69,13 +84,13 @@ def draw_prompts(image, box=None, points=None):
     return out
 
 
-def new_state(image, gt=None):
+def new_state(image, gt=None, name="kendi fotoğrafın"):
     m = models()
     emb, enc_ms = timed(lambda: sam_utils.embed(m["sam"], image))
     prob, unet_ms = timed(
         lambda: unet_prob(m["unet"], {"image": image, "mask": np.zeros(image.shape[:2], np.uint8)}, m["device"]))
-    return {"image": image, "gt": gt, "emb": emb, "prob": prob, "unet_ms": unet_ms, "enc_ms": enc_ms,
-            "points": [], "box": None, "corner": None}
+    return {"image": image, "gt": gt, "name": name, "emb": emb, "prob": prob, "unet_ms": unet_ms,
+            "enc_ms": enc_ms, "points": [], "box": None, "corner": None}
 
 
 def timed(fn):
@@ -117,22 +132,29 @@ def run(state):
     if state["gt"] is not None:
         images["gt"] = overlay(image, state["gt"] > 0, COLORS["gt"])
 
-    rows = ["| yöntem | istem | IoU | S-measure | süre (ms) |", "|---|---|---|---|---|"]
-    prompt_txt = "kutu" if box is not None else (f"{len(pts)} nokta" if pts else "yok")
+    rows = [f"**Görüntü:** {state['name']}\n",
+            "| yöntem | prompt | IoU | S-measure | süre (ms) |", "|---|---|---|---|---|"]
+    prompt_txt = "box" if box is not None else (f"{len(pts)} point" if pts else "yok")
     if box is not None and pts:
-        prompt_txt = f"kutu + {len(pts)} nokta"
-    for k, istem in (("zs", prompt_txt), ("ft", prompt_txt), ("unet", "yok"), ("auto", f"U-Net kutusu (eşik {m['thr']})")):
+        prompt_txt = f"box + {len(pts)} point"
+    for k, istem in (("zs", prompt_txt), ("ft", prompt_txt), ("unet", "prompt almaz"),
+                     ("auto", f"U-Net'ten auto-box (threshold {m['thr']})")):
         if k not in preds:
-            rows.append(f"| {TITLES[k]} | istem bekleniyor | | | |")
+            rows.append(f"| {TITLES[k]} | prompt bekleniyor | | | |")
             continue
         iou = sm = ""
         if state["gt"] is not None:
             s = compute_metrics(preds[k].astype(np.uint8) * 255, state["gt"])
             iou, sm = f"{s['IoU']:.3f}", f"{s['Sm']:.3f}"
         rows.append(f"| {TITLES[k]} | {istem} | {iou} | {sm} | {times.get(k, 0):.0f} |")
-    rows.append(f"\nSAM süreleri sadece kod çözme; görüntü kodlama bir kez yapılır ve hepsinde ortaktır: {state['enc_ms']:.0f} ms.")
-    if state["gt"] is None:
-        rows.append("\nmetrikler sadece test setinden seçilen örneklerde (gerçek maske varken) hesaplanır.")
+    if state["gt"] is not None:
+        rows.append("\nIoU ve S-measure tahmini ground truth ile karşılaştırır. İkisi de 0 ile 1 arasındadır ve 1'e "
+                    "yaklaştıkça tahmin ground truth'a daha çok benzer.")
+    else:
+        rows.append("\nYüklenen fotoğrafın ground truth'u olmadığı için IoU ve S-measure hesaplanamaz. "
+                    "Ölçüm için test setinden görüntü getir.")
+    rows.append(f"\nSAM satırlarındaki süre sadece mask decoder süresidir. Image encoder görüntü başına bir kez "
+                f"çalışır ve bütün SAM yöntemlerinde ortaktır: {state['enc_ms']:.0f} ms.")
     return [images["zs"], images["ft"], images["unet"], images["auto"], images.get("gt")], "\n".join(rows)
 
 
@@ -141,30 +163,43 @@ def outputs(state):
     return [state, draw_prompts(state["image"], state["box"], state["points"]), *imgs, table]
 
 
+def empty(message=""):
+    return [None, None, None, None, None, None, None, message]
+
+
 def on_upload(image):
     if image is None:
-        return [None, None, None, None, None, None, None, ""]
+        return empty()
     return outputs(new_state(image))
+
+
+def load_example(dataset, sid):
+    sample = data.load_sample(dataset, sid)
+    return outputs(new_state(sample["image"], sample["mask"], f"{dataset} test seti, {sid}"))
+
+
+def on_random(dataset):
+    ids = [s.split("/")[-1] for s in data.read_split(f"{dataset}_test") if s.strip()]
+    return load_example(dataset, random.choice(ids))
 
 
 def on_example(dataset, sid):
     sid = (sid or "").strip()
     if not sid:
-        sid = random.choice([s.split("/")[-1] for s in data.read_split(f"{dataset}_test") if s.strip()])
-    sample = data.load_sample(dataset, sid)
-    return [sid, *outputs(new_state(sample["image"], sample["mask"]))]
+        return [*[gr.update()] * 7, "önce bir image id yaz ya da random görüntü getir"]
+    return load_example(dataset, sid)
 
 
 def on_click(state, mode, evt: gr.SelectData):
     if state is None:
-        return [None, None, None, None, None, None, None, "önce bir görüntü yükle"]
+        return empty("önce bir görüntü seç")
     x, y = (float(v) for v in evt.index)
-    if mode == "nokta":
+    if mode == "point":
         state["points"].append((x, y))
     elif state["corner"] is None:
         state["corner"] = (x, y)
         return [state, draw_prompts(state["image"], None, state["points"] + [(x, y)]),
-                *[gr.update()] * 5, "kutunun karşı köşesine tıkla"]
+                *[gr.update()] * 5, "box'ın karşı köşesine tıkla"]
     else:
         (x0, y0), state["corner"] = state["corner"], None
         state["box"] = np.array([min(x0, x), min(y0, y), max(x0, x), max(y0, y)], np.float32)
@@ -173,7 +208,7 @@ def on_click(state, mode, evt: gr.SelectData):
 
 def on_gt_box(state):
     if state is None or state["gt"] is None:
-        return [state, *[gr.update()] * 6, "GT kutusu sadece test setinden seçilen örnekte var"]
+        return [state, *[gr.update()] * 6, "GT box sadece test setinden getirilen görüntüde var"]
     state["box"] = prompts.mask_box(state["gt"] > 0)
     state["corner"] = None
     return outputs(state)
@@ -181,42 +216,52 @@ def on_gt_box(state):
 
 def on_clear(state):
     if state is None:
-        return [None, None, None, None, None, None, None, ""]
+        return empty()
     state["points"], state["box"], state["corner"] = [], None, None
     return outputs(state)
 
 
 def build():
-    with gr.Blocks(title="Kamufle nesne bölütleme: SAM ve U-Net") as app:
-        gr.Markdown(
-            "## Kamufle nesne bölütleme: SAM ve U-Net\n"
-            "Görüntü yükle ya da test setinden örnek seç. Görüntüye tıklayarak nokta istemi ver "
-            "ya da kutu modunda iki köşeye tıkla. U-Net ve otomatik kutulu SAM istem kullanmaz.")
+    with gr.Blocks(title="Camouflaged object segmentation: SAM vs U-Net") as app:
+        gr.Markdown(INTRO)
         state = gr.State(None)
         with gr.Row():
-            with gr.Column(scale=1):
-                inp = gr.Image(label="giriş (tıkla)", type="numpy", sources=["upload"], interactive=True)
-                mode = gr.Radio(["nokta", "kutu"], value="kutu", label="istem türü")
+            with gr.Column(scale=3):
+                gr.Markdown("### 1. Görüntü\nTest setinden random görüntü getir, id ile seç ya da kendi fotoğrafını "
+                            "yükle. Sonra aşağıdaki görüntüye tıklayarak prompt ver.")
                 with gr.Row():
-                    clear = gr.Button("istemleri temizle")
-                    gtbox = gr.Button("GT kutusunu kullan")
+                    ds = gr.Dropdown(list(data.TEST_DATASETS), value="camo", label="test set")
+                    rnd = gr.Button("random test görüntüsü", variant="primary")
                 with gr.Row():
-                    ds = gr.Dropdown(list(data.TEST_DATASETS), value="camo", label="test seti")
-                    sid = gr.Textbox(label="görüntü id (boşsa rastgele)")
-                load = gr.Button("örneği yükle")
+                    sid = gr.Textbox(label="image id", placeholder="ör. camourflage_00012")
+                    load = gr.Button("id ile getir")
+                    upload = gr.Image(label="kendi fotoğrafını yükle", type="numpy", sources=["upload"], height=120)
+                canvas = gr.Image(label="prompt vermek için tıkla", type="numpy", interactive=False)
+                mode = gr.Radio(["box", "point"], value="box", label="prompt türü",
+                                info="box: nesnenin iki karşı köşesine tıkla. point: nesnenin üstüne tıkla, birden fazla olabilir.")
+                with gr.Row():
+                    gtbox = gr.Button("GT box ver (ground truth'tan hesaplanır)")
+                    clear = gr.Button("prompt'ları sil")
             with gr.Column(scale=2):
-                with gr.Row():
-                    o_zs = gr.Image(label=TITLES["zs"], interactive=False)
-                    o_ft = gr.Image(label=TITLES["ft"], interactive=False)
-                with gr.Row():
-                    o_unet = gr.Image(label=TITLES["unet"], interactive=False)
-                    o_auto = gr.Image(label=TITLES["auto"], interactive=False)
+                gr.Markdown("### Ground truth\nVeri setindeki elle çizilmiş doğru maske. Sadece test setinden gelen "
+                            "görüntülerde vardır.")
                 o_gt = gr.Image(label=TITLES["gt"], interactive=False)
-                table = gr.Markdown()
-        outs = [state, inp, o_zs, o_ft, o_unet, o_auto, o_gt, table]
-        inp.upload(on_upload, inp, outs)
-        inp.select(on_click, [state, mode], outs)
-        load.click(on_example, [ds, sid], [sid, *outs])
+        gr.Markdown(GROUP_A)
+        with gr.Row():
+            o_zs = gr.Image(label=TITLES["zs"], interactive=False)
+            o_ft = gr.Image(label=TITLES["ft"], interactive=False)
+        gr.Markdown(GROUP_B)
+        with gr.Row():
+            o_unet = gr.Image(label=TITLES["unet"], interactive=False)
+            o_auto = gr.Image(label=TITLES["auto"], interactive=False)
+        gr.Markdown("### Sonuç tablosu")
+        table = gr.Markdown()
+        # İstem çizilmiş görüntü yükleme alanına yazılırsa Gradio onu yeni yükleme sayıyor; tıklama ayrı bir görüntüde.
+        outs = [state, canvas, o_zs, o_ft, o_unet, o_auto, o_gt, table]
+        upload.upload(on_upload, upload, outs)
+        rnd.click(on_random, ds, outs)
+        load.click(on_example, [ds, sid], outs)
+        canvas.select(on_click, [state, mode], outs)
         gtbox.click(on_gt_box, state, outs)
         clear.click(on_clear, state, outs)
     return app
