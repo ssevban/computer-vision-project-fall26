@@ -25,3 +25,4 @@ gradio_cached_examples/
 flagged/
 CLAUDE.md
 .gradio/
+.vscode/
